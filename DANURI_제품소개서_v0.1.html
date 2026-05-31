@@ -1,0 +1,2101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DANURI ITSM 제품소개서 v0.1</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+<style>
+  /* ============ Reset / Base ============ */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Pretendard Variable', Pretendard, 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #e8eaf0;
+    color: #1a1f36;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ============ Brand Tokens ============ */
+  :root {
+    /* Primary palette - DANURI */
+    --c-primary: #1e3a8a;       /* deep indigo */
+    --c-primary-dark: #172554;
+    --c-primary-light: #3b82f6;
+    --c-accent: #f59e0b;        /* amber - 라우팅/CAB */
+
+    /* 3대 아키텍처 색상 */
+    --c-arch-1: #059669;        /* emerald - 데이터 불변성 */
+    --c-arch-2: #f59e0b;        /* amber - 독립 평가 */
+    --c-arch-3: #dc2626;        /* rose - 루프백 */
+    --c-arch-4: #7c3aed;        /* violet - AI 하이브리드 */
+
+    /* Neutrals */
+    --c-bg: #ffffff;
+    --c-bg-soft: #f5f7fb;
+    --c-bg-quote: #1e3a8a;
+    --c-text: #1a1f36;
+    --c-text-soft: #4b5563;
+    --c-text-muted: #6b7280;
+    --c-border: #e5e7eb;
+    --c-callout-bg: #fff8e1;
+    --c-callout-border: #f59e0b;
+  }
+
+  /* ============ Page (slide) frame ============ */
+  .page {
+    width: 1280px;
+    min-height: 905px;        /* A4 landscape ratio ~1.414 */
+    margin: 32px auto;
+    background: var(--c-bg);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.12), 0 2px 8px rgba(0,0,0,0.06);
+    padding: 48px 64px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .page-num {
+    position: absolute;
+    bottom: 18px;
+    right: 32px;
+    font-size: 12px;
+    color: var(--c-text-muted);
+    font-weight: 500;
+    letter-spacing: 0.5px;
+  }
+  .page-footer {
+    position: absolute;
+    bottom: 18px;
+    left: 32px;
+    font-size: 11px;
+    color: var(--c-text-muted);
+    letter-spacing: 0.3px;
+  }
+
+  /* ============ Chapter header (SIMMS-inspired) ============ */
+  .chapter-tag {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--c-primary);
+    margin-bottom: 8px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--c-border);
+  }
+
+  /* Yellow dashed callout box (SIMMS signature) */
+  .callout-headline {
+    border: 2px dashed var(--c-callout-border);
+    background: var(--c-callout-bg);
+    border-radius: 6px;
+    padding: 16px 28px;
+    text-align: center;
+    margin: 24px auto 36px;
+    max-width: 880px;
+  }
+  .callout-headline h2 {
+    font-size: 24px;
+    font-weight: 800;
+    color: #111;
+    letter-spacing: -0.5px;
+  }
+  .callout-headline h2 .accent { color: #dc2626; }
+
+  /* Section banner (E-GENE style with English quote) */
+  .section-banner {
+    background: linear-gradient(135deg, #2563eb 0%, #1e3a8a 100%);
+    color: white;
+    padding: 18px 28px;
+    margin: -48px -64px 32px -64px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+  .section-banner .title { font-size: 22px; font-weight: 800; }
+  .section-banner .quote {
+    font-style: italic;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 14px;
+    opacity: 0.85;
+  }
+
+  /* ============ TOC / Nav ============ */
+  .toc-bar {
+    position: fixed;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: white;
+    border: 1px solid var(--c-border);
+    border-radius: 12px;
+    padding: 12px 8px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    z-index: 100;
+    font-size: 11px;
+  }
+  .toc-bar a {
+    display: block;
+    color: var(--c-text-soft);
+    text-decoration: none;
+    padding: 6px 10px;
+    border-radius: 6px;
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+  .toc-bar a:hover { background: var(--c-bg-soft); color: var(--c-primary); }
+  .toc-bar .toc-num {
+    display: inline-block;
+    width: 16px;
+    color: var(--c-primary);
+    font-weight: 700;
+  }
+
+  /* ============ COVER (Page 1) ============ */
+  .cover {
+    background: linear-gradient(180deg, #f5f7fb 0%, #e0e7ff 100%);
+    padding: 0;
+  }
+  .cover-top {
+    padding: 56px 64px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+  .brand-logo {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .brand-logo .mark {
+    width: 56px; height: 56px;
+    background: var(--c-primary);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-weight: 900; font-size: 28px;
+    letter-spacing: -1px;
+  }
+  .brand-logo .name {
+    font-size: 28px; font-weight: 900;
+    color: var(--c-primary);
+    letter-spacing: -1px;
+  }
+  .brand-logo .name .sub {
+    display: block;
+    font-size: 11px;
+    color: var(--c-text-muted);
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin-top: 2px;
+  }
+  .cover-badge {
+    background: white;
+    border: 1px solid var(--c-border);
+    border-radius: 999px;
+    padding: 8px 18px;
+    font-size: 12px;
+    color: var(--c-primary);
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+
+  .cover-title-block {
+    padding: 32px 64px 24px;
+    text-align: center;
+  }
+  .cover-eyebrow {
+    font-size: 14px;
+    color: var(--c-primary);
+    font-weight: 700;
+    letter-spacing: 4px;
+    margin-bottom: 16px;
+  }
+  .cover-title {
+    font-size: 56px;
+    font-weight: 900;
+    color: #0f172a;
+    letter-spacing: -2px;
+    line-height: 1.15;
+    margin-bottom: 20px;
+  }
+  .cover-title .product { color: var(--c-primary); }
+  .cover-subtitle {
+    font-size: 19px;
+    color: var(--c-text-soft);
+    font-weight: 500;
+  }
+
+  /* Hero 4 standing panels (E-GENE style) */
+  .hero-panels {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 16px;
+    padding: 36px 64px 0;
+    perspective: 1200px;
+  }
+  .panel {
+    width: 200px;
+    border-radius: 8px 8px 0 0;
+    padding: 28px 22px;
+    color: white;
+    box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+    position: relative;
+    transition: transform 0.2s;
+  }
+  .panel:hover { transform: translateY(-4px); }
+  .panel .num {
+    font-size: 48px; font-weight: 900;
+    line-height: 1; opacity: 0.95;
+    margin-bottom: 8px;
+  }
+  .panel .label {
+    font-family: Georgia, serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    opacity: 0.85;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+  }
+  .panel .title {
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1.3;
+    margin-bottom: 14px;
+    letter-spacing: -0.5px;
+  }
+  .panel .body {
+    font-size: 12px;
+    line-height: 1.55;
+    opacity: 0.92;
+  }
+  .panel.p1 { height: 360px; background: linear-gradient(180deg, #10b981 0%, #047857 100%); }
+  .panel.p2 { height: 410px; background: linear-gradient(180deg, #fbbf24 0%, #d97706 100%); margin-bottom: 0; }
+  .panel.p3 { height: 380px; background: linear-gradient(180deg, #f87171 0%, #b91c1c 100%); }
+  .panel.p4 { height: 340px; background: linear-gradient(180deg, #a78bfa 0%, #6d28d9 100%); }
+
+  .cover-tagline {
+    margin-top: auto;
+    padding: 24px 64px 32px;
+    text-align: center;
+    background: linear-gradient(90deg, #1e3a8a 0%, #2563eb 50%, #1e3a8a 100%);
+    color: white;
+  }
+  .cover-tagline .calligraphy {
+    font-family: 'Brush Script MT', cursive;
+    font-size: 28px;
+    font-weight: 400;
+    letter-spacing: 2px;
+    margin-bottom: 6px;
+  }
+  .cover-tagline .meta {
+    font-size: 12px;
+    opacity: 0.75;
+    letter-spacing: 1px;
+  }
+
+  /* ============ Generic content blocks ============ */
+  h3.section-title {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--c-primary);
+    margin: 24px 0 12px;
+    padding-left: 12px;
+    border-left: 4px solid var(--c-accent);
+  }
+  p.lead {
+    font-size: 14.5px;
+    color: var(--c-text-soft);
+    line-height: 1.75;
+    background: var(--c-bg-soft);
+    padding: 16px 22px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+  }
+
+  /* SIMMS-style 4-card problem grid */
+  .problem-grid {
+    display: grid;
+    grid-template-columns: 1fr 100px 1fr;
+    gap: 20px 16px;
+    align-items: center;
+    max-width: 980px;
+    margin: 0 auto;
+  }
+  .problem-card {
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 18px 22px;
+    background: white;
+  }
+  .problem-card .head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed #cbd5e1;
+  }
+  .problem-card .head .icon {
+    width: 32px; height: 32px;
+    background: var(--c-primary);
+    color: white;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; font-weight: 700;
+  }
+  .problem-card .head .topic {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--c-primary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .problem-card ul { list-style: none; }
+  .problem-card li {
+    font-size: 13px;
+    color: var(--c-text);
+    padding: 4px 0 4px 18px;
+    position: relative;
+  }
+  .problem-card li::before {
+    content: "✓";
+    position: absolute;
+    left: 0; top: 4px;
+    color: var(--c-accent);
+    font-weight: 700;
+  }
+  .problem-grid-arrow {
+    width: 80px;
+    text-align: center;
+    font-size: 56px;
+    font-weight: 900;
+    color: #cbd5e1;
+    line-height: 1;
+  }
+  .problem-grid-arrow.small {
+    font-size: 32px;
+  }
+  .grid-center-mascot {
+    grid-row: span 2;
+    text-align: center;
+    align-self: center;
+  }
+  .grid-center-mascot .mascot {
+    width: 88px; height: 88px;
+    margin: 0 auto 6px;
+    background: #fee2e2;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 44px;
+  }
+  .grid-center-mascot .hint {
+    font-size: 11px;
+    color: var(--c-text-muted);
+    font-weight: 600;
+  }
+
+  /* 3대 아키텍처 컬러 카드 (E-GENE Three Value Framework 변형) */
+  .arch-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin: 28px 0;
+  }
+  .arch-card {
+    border-radius: 10px;
+    padding: 26px 24px 28px;
+    color: white;
+    position: relative;
+    min-height: 360px;
+    display: flex;
+    flex-direction: column;
+  }
+  .arch-card .num {
+    font-size: 42px;
+    font-weight: 900;
+    opacity: 0.4;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .arch-card .en {
+    font-family: Georgia, serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    opacity: 0.85;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+  .arch-card .ko {
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: -0.5px;
+    line-height: 1.25;
+    margin-bottom: 12px;
+  }
+  .arch-card .body {
+    font-size: 13px;
+    line-height: 1.65;
+    opacity: 0.95;
+    margin-bottom: 14px;
+  }
+  .arch-card .features {
+    margin-top: auto;
+    list-style: none;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255,255,255,0.25);
+  }
+  .arch-card .features li {
+    font-size: 12px;
+    line-height: 1.6;
+    padding-left: 14px;
+    position: relative;
+    margin-bottom: 4px;
+  }
+  .arch-card .features li::before {
+    content: "■";
+    position: absolute;
+    left: 0;
+    font-size: 8px;
+    top: 6px;
+  }
+  .arch-1 { background: linear-gradient(160deg, #10b981 0%, #047857 100%); }
+  .arch-2 { background: linear-gradient(160deg, #fbbf24 0%, #d97706 100%); }
+  .arch-3 { background: linear-gradient(160deg, #f87171 0%, #b91c1c 100%); }
+
+  /* 5대 CSF 5-block */
+  .csf-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 14px;
+    margin: 24px 0;
+  }
+  .csf-card {
+    text-align: center;
+    padding: 20px 14px;
+    background: var(--c-bg-soft);
+    border-top: 4px solid var(--c-primary);
+    border-radius: 6px;
+  }
+  .csf-card .icon {
+    width: 48px; height: 48px;
+    margin: 0 auto 10px;
+    background: var(--c-primary);
+    color: white;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+  }
+  .csf-card .title {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--c-primary);
+    margin-bottom: 6px;
+  }
+  .csf-card .desc {
+    font-size: 11.5px;
+    color: var(--c-text-soft);
+    line-height: 1.55;
+  }
+
+  /* 경쟁 비교 테이블 */
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 13px;
+  }
+  .compare-table th {
+    background: var(--c-primary);
+    color: white;
+    padding: 12px 14px;
+    text-align: left;
+    font-weight: 700;
+    font-size: 13px;
+  }
+  .compare-table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--c-border);
+    vertical-align: top;
+  }
+  .compare-table tr.danuri-row {
+    background: #fef3c7;
+  }
+  .compare-table tr.danuri-row td {
+    font-weight: 700;
+    color: #92400e;
+  }
+  .compare-table td.product { font-weight: 800; color: var(--c-primary); }
+  .compare-table tr.danuri-row td.product { color: #92400e; }
+
+  /* 메가 프로세스 흐름 */
+  .megaprocess {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin: 24px 0;
+    position: relative;
+  }
+  .mp-card {
+    background: white;
+    border: 2px solid var(--c-border);
+    border-radius: 10px;
+    padding: 20px 18px;
+    position: relative;
+  }
+  .mp-card .mp-num {
+    position: absolute;
+    top: -14px; left: 18px;
+    background: var(--c-primary);
+    color: white;
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 13px;
+  }
+  .mp-card .mp-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--c-primary);
+    margin: 8px 0 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--c-border);
+  }
+  .mp-card .mp-sub {
+    font-size: 12px;
+    color: var(--c-text-muted);
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .mp-card ul { list-style: none; }
+  .mp-card li {
+    font-size: 12px;
+    color: var(--c-text);
+    padding: 3px 0 3px 14px;
+    position: relative;
+    line-height: 1.5;
+  }
+  .mp-card li::before {
+    content: "→";
+    position: absolute; left: 0;
+    color: var(--c-accent);
+    font-weight: 700;
+  }
+  .mp-card.is-complex {
+    border-color: var(--c-accent);
+    background: linear-gradient(180deg, #fff8e1 0%, white 60%);
+  }
+  .mp-card.is-complex .mp-num { background: var(--c-accent); }
+  .mp-card.is-complex .mp-title { color: #b45309; }
+
+  /* SR / 변경 흐름도 (process steps) */
+  .process-flow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 24px 0;
+  }
+  .pf-step {
+    flex: 1;
+    min-width: 140px;
+    background: white;
+    border: 2px solid var(--c-primary-light);
+    border-radius: 8px;
+    padding: 14px 12px;
+    text-align: center;
+    position: relative;
+  }
+  .pf-step .n {
+    display: inline-block;
+    background: var(--c-primary);
+    color: white;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    font-size: 11px; font-weight: 700;
+    line-height: 22px;
+    margin-bottom: 6px;
+  }
+  .pf-step .name {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--c-primary-dark);
+    margin-bottom: 4px;
+  }
+  .pf-step .desc {
+    font-size: 11px;
+    color: var(--c-text-muted);
+    line-height: 1.4;
+  }
+  .pf-arrow {
+    font-size: 22px;
+    color: var(--c-accent);
+    font-weight: 700;
+  }
+  .pf-loop {
+    margin-top: 14px;
+    padding: 10px 16px;
+    background: #fee2e2;
+    border: 1.5px dashed #dc2626;
+    border-radius: 6px;
+    text-align: center;
+    font-size: 12.5px;
+    color: #991b1b;
+    font-weight: 600;
+  }
+  .pf-loop strong { color: #7f1d1d; }
+
+  /* AI 2-Layer 다이어그램 */
+  .ai-layer {
+    display: grid;
+    grid-template-columns: 1fr 60px 1fr 60px 1fr;
+    align-items: center;
+    gap: 12px;
+    margin: 24px 0;
+  }
+  .ai-box {
+    background: white;
+    border: 2px solid var(--c-arch-4);
+    border-radius: 10px;
+    padding: 18px 16px;
+    text-align: center;
+  }
+  .ai-box.input { border-color: var(--c-text-muted); border-style: dashed; }
+  .ai-box.output { border-color: var(--c-arch-1); background: #ecfdf5; }
+  .ai-box .label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--c-text-muted);
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+  .ai-box .layer-name {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--c-text);
+    margin-bottom: 4px;
+  }
+  .ai-box .tech {
+    font-size: 11.5px;
+    color: var(--c-text-muted);
+  }
+  .ai-arrow {
+    text-align: center;
+    font-size: 22px;
+    color: var(--c-arch-4);
+    font-weight: 700;
+  }
+  .ai-note {
+    background: #faf5ff;
+    border-left: 4px solid var(--c-arch-4);
+    padding: 14px 18px;
+    margin-top: 16px;
+    font-size: 13px;
+    color: #4c1d95;
+    line-height: 1.65;
+  }
+
+  /* CAB/ECAB 라우팅 다이어그램 */
+  .routing-diagram {
+    display: grid;
+    grid-template-columns: 280px 1fr 1fr;
+    gap: 20px;
+    margin: 24px 0;
+    align-items: stretch;
+  }
+  .eval-box {
+    background: white;
+    border: 2px solid var(--c-arch-2);
+    border-radius: 10px;
+    padding: 20px;
+  }
+  .eval-box h4 {
+    font-size: 14px;
+    color: #b45309;
+    margin-bottom: 12px;
+    font-weight: 800;
+  }
+  .eval-matrix {
+    display: grid;
+    grid-template-columns: auto repeat(3, 1fr);
+    gap: 4px;
+    font-size: 11px;
+  }
+  .eval-matrix div {
+    padding: 6px 4px;
+    text-align: center;
+    border-radius: 4px;
+    background: var(--c-bg-soft);
+  }
+  .eval-matrix .head { background: var(--c-arch-2); color: white; font-weight: 700; }
+  .eval-matrix .row-h { font-weight: 700; background: #fef3c7; color: #92400e; }
+  .eval-matrix .high { background: #fee2e2; color: #991b1b; font-weight: 700; }
+  .eval-matrix .mid { background: #fef3c7; color: #92400e; font-weight: 600; }
+  .eval-matrix .low { background: #d1fae5; color: #065f46; font-weight: 600; }
+
+  .route-card {
+    border-radius: 10px;
+    padding: 20px;
+    color: white;
+  }
+  .route-card.cab { background: linear-gradient(150deg, #3b82f6 0%, #1e3a8a 100%); }
+  .route-card.ecab { background: linear-gradient(150deg, #ef4444 0%, #991b1b 100%); }
+  .route-card h4 {
+    font-size: 16px;
+    font-weight: 900;
+    margin-bottom: 4px;
+  }
+  .route-card .when {
+    font-size: 11px;
+    opacity: 0.85;
+    margin-bottom: 12px;
+    font-style: italic;
+  }
+  .route-card ul { list-style: none; }
+  .route-card li {
+    font-size: 12px;
+    padding: 3px 0 3px 14px;
+    position: relative;
+    line-height: 1.5;
+  }
+  .route-card li::before {
+    content: "▸";
+    position: absolute; left: 0;
+  }
+
+  /* RBAC 2-Layer */
+  .rbac {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin: 24px 0;
+  }
+  .rbac-panel {
+    background: white;
+    border: 1.5px solid var(--c-border);
+    border-radius: 10px;
+    padding: 20px 22px;
+  }
+  .rbac-panel h4 {
+    font-size: 15px;
+    color: var(--c-primary);
+    font-weight: 800;
+    margin-bottom: 4px;
+  }
+  .rbac-panel .sub {
+    font-size: 11.5px;
+    color: var(--c-text-muted);
+    margin-bottom: 12px;
+  }
+  .rbac-panel table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  .rbac-panel th, .rbac-panel td {
+    padding: 7px 10px;
+    text-align: left;
+    border-bottom: 1px solid var(--c-border);
+  }
+  .rbac-panel th {
+    background: var(--c-bg-soft);
+    color: var(--c-primary);
+    font-weight: 700;
+    font-size: 12px;
+  }
+
+  /* Append-only 시각화 */
+  .appendonly {
+    background: #ecfdf5;
+    border: 1.5px solid #6ee7b7;
+    border-radius: 10px;
+    padding: 18px 22px;
+    margin-top: 20px;
+  }
+  .appendonly h4 {
+    color: #065f46;
+    font-size: 14px;
+    font-weight: 800;
+    margin-bottom: 10px;
+  }
+  .audit-log {
+    background: white;
+    border: 1px solid #d1fae5;
+    border-radius: 6px;
+    padding: 12px 14px;
+    font-family: 'JetBrains Mono', Consolas, monospace;
+    font-size: 11.5px;
+    line-height: 1.7;
+    color: #065f46;
+  }
+  .audit-log .ts { color: #6b7280; }
+  .audit-log .actor { color: #1e3a8a; font-weight: 700; }
+  .audit-log .lock { color: #dc2626; font-weight: 700; }
+
+  /* ITIL 정렬 표 */
+  .itil-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0;
+    font-size: 13px;
+  }
+  .itil-table th {
+    background: var(--c-primary);
+    color: white;
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 700;
+  }
+  .itil-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--c-border);
+    vertical-align: top;
+  }
+  .itil-table td:first-child {
+    background: var(--c-bg-soft);
+    font-weight: 700;
+    color: var(--c-primary);
+    width: 32%;
+  }
+
+  /* 도입 효과 3-block */
+  .effect-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin: 24px 0;
+  }
+  .effect-card {
+    text-align: center;
+    padding: 28px 22px;
+    border-radius: 10px;
+    border: 1.5px solid var(--c-border);
+    background: white;
+  }
+  .effect-card .icon-circle {
+    width: 72px; height: 72px;
+    margin: 0 auto 14px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 32px;
+    color: white;
+  }
+  .effect-card.e1 .icon-circle { background: var(--c-arch-1); }
+  .effect-card.e2 .icon-circle { background: var(--c-primary); }
+  .effect-card.e3 .icon-circle { background: var(--c-accent); }
+  .effect-card .title {
+    font-size: 17px;
+    font-weight: 800;
+    margin-bottom: 8px;
+    color: var(--c-text);
+  }
+  .effect-card.e1 .title { color: #065f46; }
+  .effect-card.e2 .title { color: var(--c-primary); }
+  .effect-card.e3 .title { color: #92400e; }
+  .effect-card .metric {
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--c-text);
+    margin-bottom: 4px;
+  }
+  .effect-card .desc {
+    font-size: 12.5px;
+    color: var(--c-text-soft);
+    line-height: 1.6;
+  }
+
+  /* 로드맵 */
+  .roadmap {
+    position: relative;
+    margin: 32px 0;
+    padding: 0 20px;
+  }
+  .roadmap-line {
+    position: absolute;
+    top: 36px; left: 80px; right: 80px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--c-arch-1) 0%, var(--c-accent) 50%, var(--c-arch-3) 100%);
+  }
+  .roadmap-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    position: relative;
+  }
+  .rm-step { text-align: center; padding-top: 0; }
+  .rm-step .dot {
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    background: white;
+    border: 4px solid var(--c-primary);
+    margin: 24px auto 12px;
+    position: relative;
+    z-index: 2;
+  }
+  .rm-step.s1 .dot { border-color: var(--c-arch-1); }
+  .rm-step.s2 .dot { border-color: var(--c-accent); }
+  .rm-step.s3 .dot { border-color: #ef4444; }
+  .rm-step.s4 .dot { border-color: var(--c-arch-4); }
+  .rm-step .phase {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--c-text-muted);
+    letter-spacing: 2px;
+    margin-bottom: 4px;
+  }
+  .rm-step .name {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--c-text);
+    margin-bottom: 8px;
+  }
+  .rm-step .scope {
+    font-size: 12px;
+    color: var(--c-text-soft);
+    line-height: 1.55;
+    background: var(--c-bg-soft);
+    padding: 12px 14px;
+    border-radius: 6px;
+  }
+
+  /* Contact / CTA */
+  .cta-block {
+    background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+    color: white;
+    border-radius: 12px;
+    padding: 36px 40px;
+    margin-top: 28px;
+    text-align: center;
+  }
+  .cta-block h3 {
+    font-size: 24px;
+    font-weight: 900;
+    margin-bottom: 8px;
+  }
+  .cta-block p {
+    font-size: 14px;
+    opacity: 0.9;
+    margin-bottom: 22px;
+  }
+  .cta-contact {
+    display: inline-flex;
+    gap: 32px;
+    padding: 16px 28px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 8px;
+    backdrop-filter: blur(10px);
+  }
+  .cta-contact .item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+  .cta-contact .label {
+    font-size: 11px;
+    opacity: 0.7;
+    letter-spacing: 1px;
+  }
+  .cta-contact .val {
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  /* Hub diagram (E-GENE ICE style) */
+  .hub-container {
+    display: grid;
+    grid-template-columns: 1fr 380px 1fr;
+    gap: 20px;
+    align-items: center;
+    margin: 20px 0;
+  }
+  .hub-svg { max-width: 100%; height: auto; }
+  .hub-side h4 {
+    font-size: 14px;
+    color: var(--c-primary);
+    font-weight: 800;
+    margin-bottom: 8px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--c-accent);
+  }
+  .hub-side ul { list-style: none; margin-bottom: 16px; }
+  .hub-side li {
+    font-size: 12.5px;
+    padding: 4px 0 4px 16px;
+    position: relative;
+    color: var(--c-text);
+    line-height: 1.6;
+  }
+  .hub-side li::before {
+    content: "●";
+    position: absolute; left: 0;
+    color: var(--c-accent);
+    font-size: 10px;
+    top: 6px;
+  }
+
+  /* Quote bar (E-GENE 본문 인용구) */
+  .quote-bar {
+    background: linear-gradient(90deg, #f5f7fb 0%, white 100%);
+    border-left: 4px solid var(--c-accent);
+    padding: 14px 22px;
+    margin: 20px 0;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--c-text);
+    line-height: 1.7;
+  }
+  .quote-bar .src {
+    display: block;
+    margin-top: 6px;
+    font-style: normal;
+    font-size: 11.5px;
+    color: var(--c-text-muted);
+    font-weight: 600;
+  }
+
+  /* 부사장 피드백 quote (signature card) */
+  .vp-quote {
+    background: #fef3c7;
+    border: 1.5px solid #fbbf24;
+    border-radius: 10px;
+    padding: 22px 26px;
+    margin: 20px 0;
+    position: relative;
+  }
+  .vp-quote::before {
+    content: "❝";
+    font-size: 56px;
+    color: #d97706;
+    position: absolute;
+    top: -10px; left: 14px;
+    line-height: 1;
+    font-family: Georgia, serif;
+  }
+  .vp-quote .text {
+    font-size: 14.5px;
+    color: #78350f;
+    line-height: 1.75;
+    padding-left: 36px;
+    font-weight: 600;
+  }
+  .vp-quote .src {
+    font-size: 11.5px;
+    color: #92400e;
+    margin-top: 10px;
+    padding-left: 36px;
+    font-weight: 500;
+  }
+
+  /* print */
+  @media print {
+    body { background: white; }
+    .toc-bar { display: none; }
+    .page {
+      margin: 0;
+      box-shadow: none;
+      page-break-after: always;
+    }
+  }
+
+</style>
+</head>
+<body>
+
+<!-- Floating TOC -->
+<nav class="toc-bar">
+  <a href="#p1"><span class="toc-num">표</span> 표지</a>
+  <a href="#p2"><span class="toc-num">1</span> 제품 배경</a>
+  <a href="#p3"><span class="toc-num">2</span> 시장 빈자리</a>
+  <a href="#p4"><span class="toc-num">3</span> 제품 개요</a>
+  <a href="#p5"><span class="toc-num">4</span> 3대 아키텍처</a>
+  <a href="#p6"><span class="toc-num">5</span> 5대 CSF</a>
+  <a href="#p7"><span class="toc-num">6</span> 메가 프로세스</a>
+  <a href="#p8"><span class="toc-num">7</span> SR · 2-Layer AI</a>
+  <a href="#p9"><span class="toc-num">8</span> 변경관리</a>
+  <a href="#p10"><span class="toc-num">9</span> 거버넌스</a>
+  <a href="#p11"><span class="toc-num">10</span> ITIL · 효과</a>
+  <a href="#p12"><span class="toc-num">11</span> 로드맵 · 문의</a>
+</nav>
+
+<!-- ============ 표지 ============ -->
+<section class="page cover" id="p1">
+  <div class="cover-top">
+    <div class="brand-logo">
+      <div class="mark">D</div>
+      <div class="name">DANURI<span class="sub">ITSM SOLUTION · DN25-NIA-NSDP</span></div>
+    </div>
+    <div class="cover-badge">차세대 통합 서비스 관리 시스템</div>
+  </div>
+
+  <div class="cover-title-block">
+    <div class="cover-eyebrow">ITIL 4 · GOVERNANCE FIRST · USER-CENTRIC</div>
+    <h1 class="cover-title">
+      차세대 ITSM <span class="product">『 DANURI 』</span><br/>제품 소개서
+    </h1>
+    <p class="cover-subtitle">
+      국가데이터 인프라 운영 현장이 직접 설계한, 거버넌스 깊이와 도입 속도 사이의 정답
+    </p>
+  </div>
+
+  <div class="hero-panels">
+    <div class="panel p1">
+      <div class="num">1</div>
+      <div class="label">IMMUTABILITY</div>
+      <div class="title">데이터 불변성<br/>Source of Truth</div>
+      <div class="body">등록된 요청·이력은 임의 수정 불가, 단방향 메모(Append-only)로만 누적되어 감사 추적성을 시스템적으로 보장합니다.</div>
+    </div>
+    <div class="panel p2">
+      <div class="num">2</div>
+      <div class="label">INDEPENDENT RISK</div>
+      <div class="title">독립적<br/>리스크 평가</div>
+      <div class="body">비즈니스 영향도와 시간적 긴급도를 분리 평가하고, 그 결과에 따라 CAB / ECAB 결재선이 자동 라우팅됩니다. 평가자 편향 차단.</div>
+    </div>
+    <div class="panel p3">
+      <div class="num">3</div>
+      <div class="label">LOOP-BACK</div>
+      <div class="title">DevOps<br/>루프백</div>
+      <div class="body">검증 실패·승인 반려 시 프로세스를 강제 종료시키지 않고 이전 단계로 되돌려 재작업을 유도. 데이터 연속성 보존.</div>
+    </div>
+    <div class="panel p4">
+      <div class="num">4</div>
+      <div class="label">HYBRID AI</div>
+      <div class="title">2-Layer<br/>하이브리드 AI</div>
+      <div class="body">1차 키워드 규칙 + 2차 LLM 추론. 무거운 단일 AI 대신 토큰 비용과 운영자 피로도를 동시에 최소화.</div>
+    </div>
+  </div>
+
+  <div class="cover-tagline">
+    <div class="calligraphy">설계가 곧 솔루션의 깊이입니다</div>
+    <div class="meta">DANURI ITSM v0.1 · 2026 · 데이터누리 컨설팅팀</div>
+  </div>
+</section>
+
+
+<!-- ============ 1. 제품 배경 ============ -->
+<section class="page" id="p2">
+  <div class="section-banner">
+    <div class="title">1. 제품 배경</div>
+    <div class="quote">"What is not Designed cannot be Trusted."</div>
+  </div>
+
+  <div class="chapter-tag">현재의 ITSM 운영, 무엇이 문제인가요?</div>
+
+  <div class="callout-headline">
+    <h2>국가데이터 인프라 운영 현장은 <span class="accent">메일·메신저·엑셀</span> 기반 수동 처리 한계에 직면해 있습니다.</h2>
+  </div>
+
+  <div class="problem-grid">
+    <div class="problem-card">
+      <div class="head">
+        <div class="icon">01</div>
+        <div class="topic">수동적 업무 처리</div>
+      </div>
+      <ul>
+        <li>메일·메신저·엑셀이 사실상의 운영 시스템</li>
+        <li>요청 접수와 처리가 사람의 기억에 의존</li>
+        <li>업무 표준이 문서로만 존재, 실행에는 미반영</li>
+      </ul>
+    </div>
+
+    <div class="grid-center-mascot">
+      <div class="mascot">🤔</div>
+      <div class="hint">"우리는 잘<br/>관리하고 있나요?"</div>
+    </div>
+
+    <div class="problem-card">
+      <div class="head">
+        <div class="icon">03</div>
+        <div class="topic">불투명한 고객 경험</div>
+      </div>
+      <ul>
+        <li>요청 진행 상황을 사용자가 확인할 수 없음</li>
+        <li>"언제 처리되나요" 재문의로 운영팀 부담 증폭</li>
+        <li>완료 통지가 누락되어 신뢰도 하락</li>
+      </ul>
+    </div>
+
+    <div class="problem-card">
+      <div class="head">
+        <div class="icon">02</div>
+        <div class="topic">만성적 비효율</div>
+      </div>
+      <ul>
+        <li>처리 지연, 누락, 중복 응대 빈발</li>
+        <li>이력 검색 불가 — 같은 문제를 매번 새로 진단</li>
+        <li>SLA 측정 기준 자체가 없어 개선이 불가능</li>
+      </ul>
+    </div>
+
+    <div class="problem-card">
+      <div class="head">
+        <div class="icon">04</div>
+        <div class="topic">감사 대응 어려움</div>
+      </div>
+      <ul>
+        <li>변경 작업의 승인·이력이 분산 저장</li>
+        <li>"누가 언제 무엇을 결정했는지" 재구성 어려움</li>
+        <li>컴플라이언스 점검 시 자료 수집에 수일 소요</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="page-footer">DANURI ITSM · 제품 소개서 v0.1</div>
+  <div class="page-num">2 / 12</div>
+</section>
+
+
+<!-- ============ 2. 시장 빈자리 ============ -->
+<section class="page" id="p3">
+  <div class="section-banner">
+    <div class="title">2. 시장에는 빈자리가 있습니다</div>
+    <div class="quote">"What is not Differentiated cannot Win."</div>
+  </div>
+
+  <div class="chapter-tag">기존 ITSM 솔루션들의 한계 — 한국 공공 SI/SM 현장이 원하는 자리는 비어있습니다</div>
+
+  <p class="lead">
+    글로벌 표준 ITSM은 <strong>거버넌스 깊이</strong>를 위해 6~18개월의 도입·고가 라이선스·전담 관리자를 요구합니다.
+    경량 ITSM은 <strong>빠르지만</strong> 변경관리·감사 추적·복잡 결재선에 약합니다.
+    한국 공공 SI/SM 시장이 원하는 "<strong>거버넌스 깊이 × 도입 속도 × 한국 현장 정합성</strong>" 세 축을 동시 달성한 제품은 부재합니다.
+  </p>
+
+  <table class="compare-table">
+    <thead>
+      <tr>
+        <th style="width:14%">제품</th>
+        <th style="width:11%">시장 위치</th>
+        <th style="width:12%">도입 기간</th>
+        <th style="width:24%">강점</th>
+        <th style="width:24%">한계</th>
+        <th style="width:15%">한국 공공 정합성</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="product">ServiceNow</td>
+        <td>글로벌 1위 (44%)</td>
+        <td>9~18개월</td>
+        <td>엔터프라이즈 자유도, 깊은 리포팅, AI 에이전트 선도</td>
+        <td>라이선스 불투명, UI 노후, 전담 관리자 필수, 고비용</td>
+        <td>중·하 (커스텀 필요)</td>
+      </tr>
+      <tr>
+        <td class="product">Jira Service Management</td>
+        <td>글로벌 2위권</td>
+        <td>4~8주</td>
+        <td>개발자 친화, 투명 가격, 모던 UI, 노코드 자동화</td>
+        <td>비기술 사용자에 비직관적, 변경관리 엔터프라이즈 성숙도 부족</td>
+        <td>중 (영문 중심)</td>
+      </tr>
+      <tr>
+        <td class="product">Freshservice</td>
+        <td>중견시장</td>
+        <td>수일~2주</td>
+        <td>가장 빠른 도입, 저학습 UI</td>
+        <td>자동화 한계, 리포팅 약함, 엔터프라이즈 확장 시 조기 한계</td>
+        <td>하</td>
+      </tr>
+      <tr>
+        <td class="product">국내 ITSM (E-GENE 등)</td>
+        <td>국내 SI/SM</td>
+        <td>6~12개월</td>
+        <td>ITIL 표준 템플릿, 국내 사례 보유</td>
+        <td>모던 UX 부족, 차별화 메시지 약함, 거버넌스 깊이 한계</td>
+        <td>상</td>
+      </tr>
+      <tr class="danuri-row">
+        <td class="product">★ DANURI</td>
+        <td>국내 공공/SM</td>
+        <td>MVP 4~8주</td>
+        <td>데이터 불변성·독립 평가·DevOps 루프백 등 거버넌스 아키텍처 내장 + 2-Layer AI</td>
+        <td>국내 공공 환경 우선 최적화 (글로벌 다국어는 단계적 확장)</td>
+        <td>★ 최고</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout-headline" style="margin-top:18px;">
+    <h2><span class="accent">ServiceNow의 거버넌스 깊이</span> × <span class="accent">JSM의 도입 속도</span> × <span class="accent">한국 공공 정합성</span> = DANURI</h2>
+  </div>
+
+  <div class="page-footer">DANURI ITSM · 제품 소개서 v0.1</div>
+  <div class="page-num">3 / 12</div>
+</section>
+
+
+<!-- ============ 3. 제품 개요 ============ -->
+<section class="page" id="p4">
+  <div class="section-banner">
+    <div class="title">3. 제품 개요</div>
+    <div class="quote">"What is not Architected cannot be Governed."</div>
+  </div>
+
+  <div class="chapter-tag">DANURI는 어떤 솔루션인가요?</div>
+
+  <div class="callout-headline">
+    <h2><span class="accent">DANURI</span>는 ITIL 4 표준 × 설계 중심 × UX 기반의 차세대 통합 서비스 관리 시스템입니다.</h2>
+  </div>
+
+  <div class="hub-container">
+    <div class="hub-side">
+      <h4>이해관계자 (Stakeholders)</h4>
+      <ul>
+        <li>고객사 의사결정자 — 감사 추적성·컴플라이언스</li>
+        <li>운영 관리자 — 효율적인 접수·배정·통제</li>
+        <li>처리 담당자 — 명확한 작업 큐·SLA 가시성</li>
+        <li>최종 사용자 — 위젯에서 끝나는 SR 등록</li>
+      </ul>
+      <h4>핵심 가치 (Core Value)</h4>
+      <ul>
+        <li>자동화 — 업무 생산성 향상</li>
+        <li>효율성 — 운영 비용 절감</li>
+        <li>투명성 — 데이터 기반 의사결정</li>
+        <li>거버넌스 — 보안·규제 준수</li>
+      </ul>
+    </div>
+
+    <svg class="hub-svg" viewBox="0 0 380 380" xmlns="http://www.w3.org/2000/svg">
+      <!-- Outer ring -->
+      <circle cx="190" cy="190" r="170" fill="none" stroke="#e5e7eb" stroke-width="1.5" stroke-dasharray="4 4"/>
+
+      <!-- 4 메가 프로세스 sector pieces -->
+      <path d="M 190 190 L 190 30 A 160 160 0 0 1 350 190 Z" fill="#3b82f6" opacity="0.85"/>
+      <path d="M 190 190 L 350 190 A 160 160 0 0 1 190 350 Z" fill="#059669" opacity="0.85"/>
+      <path d="M 190 190 L 190 350 A 160 160 0 0 1 30 190 Z" fill="#f59e0b" opacity="0.9"/>
+      <path d="M 190 190 L 30 190 A 160 160 0 0 1 190 30 Z" fill="#dc2626" opacity="0.85"/>
+
+      <!-- Sector labels -->
+      <text x="270" y="100" fill="white" font-size="13" font-weight="800" text-anchor="middle">회원 관리</text>
+      <text x="270" y="280" fill="white" font-size="13" font-weight="800" text-anchor="middle">프로젝트 관리</text>
+      <text x="110" y="280" fill="white" font-size="13" font-weight="800" text-anchor="middle">SR / 인시던트</text>
+      <text x="110" y="100" fill="white" font-size="13" font-weight="800" text-anchor="middle">변경 관리</text>
+
+      <!-- Center hub -->
+      <circle cx="190" cy="190" r="55" fill="white" stroke="#1e3a8a" stroke-width="3"/>
+      <text x="190" y="186" fill="#1e3a8a" font-size="22" font-weight="900" text-anchor="middle">DANURI</text>
+      <text x="190" y="206" fill="#6b7280" font-size="10" font-weight="600" text-anchor="middle">ITSM CORE</text>
+
+      <!-- Connection dots -->
+      <circle cx="190" cy="30" r="6" fill="#1e3a8a"/>
+      <circle cx="350" cy="190" r="6" fill="#1e3a8a"/>
+      <circle cx="190" cy="350" r="6" fill="#1e3a8a"/>
+      <circle cx="30" cy="190" r="6" fill="#1e3a8a"/>
+    </svg>
+
+    <div class="hub-side">
+      <h4>3대 아키텍처 사상</h4>
+      <ul>
+        <li><strong>데이터 불변성</strong> — Append-only 이력</li>
+        <li><strong>독립적 리스크 평가</strong> — 영향도 × 긴급도 분리</li>
+        <li><strong>DevOps 루프백</strong> — 재작업 강제 트리거</li>
+      </ul>
+      <h4>5대 CSF</h4>
+      <ul>
+        <li>AI 하이브리드 자동화</li>
+        <li>SLA 및 긴급 통제</li>
+        <li>DevOps 루프백 안전망</li>
+        <li>리스크 거버넌스</li>
+        <li>데이터 무결성</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="quote-bar">
+    DANURI는 2025년 국가데이터 인프라 운영 및 유지관리 사업(NIA) 안에서 출범했으며,
+    향후 다른 국가·공공 사업에도 적용 가능한 지속 가능 솔루션으로 발전시키는 것을 목표로 합니다.
+    <span class="src">— 차세대 ITSM 시스템 구축 계획서</span>
+  </div>
+
+  <div class="page-footer">DANURI ITSM · 제품 소개서 v0.1</div>
+  <div class="page-num">4 / 12</div>
+</section>
+
+
+<!-- ============ 4. 3대 아키텍처 ============ -->
+<section class="page" id="p5">
+  <div class="section-banner">
+    <div class="title">4. 3대 차별화 아키텍처</div>
+    <div class="quote">"What is not Controlled cannot be Audited."</div>
+  </div>
+
+  <div class="chapter-tag">DANURI를 다르게 만드는 세 가지 — 도구가 아니라 설계입니다</div>
+
+  <div class="callout-headline">
+    <h2>"AI로 빠르게"가 아닙니다. <span class="accent">위험을 시스템적으로 통제하는 아키텍처</span>입니다.</h2>
+  </div>
+
+  <div class="arch-grid">
+    <div class="arch-card arch-1">
+      <div class="num">01</div>
+      <div class="en">IMMUTABILITY</div>
+      <div class="ko">데이터 불변성<br/>Source of Truth</div>
+      <div class="body">
+        등록된 요청과 이력은 임의 수정할 수 없습니다.
+        변경은 새로운 레코드로 누적되며, 과거 상태는 언제든 복원 가능합니다.
+        티켓 본문 수정 대신 코멘트·메모만 추가됩니다.
+      </div>
+      <ul class="features">
+        <li>Append-only 로그 (수정 불가)</li>
+        <li>전 단계 결재·승인 이력 영구 보존</li>
+        <li>감사 대응 시 자료 재구성 불요</li>
+        <li>변경 추적 = 컴플라이언스 자동 충족</li>
+      </ul>
+    </div>
+
+    <div class="arch-card arch-2">
+      <div class="num">02</div>
+      <div class="en">INDEPENDENT RISK</div>
+      <div class="ko">독립적<br/>리스크 평가</div>
+      <div class="body">
+        영향도(영향 범위·중단 여부)와 긴급도(서비스 장애·손실 규모)를
+        상호 간섭 없이 분리 평가합니다.
+        그 결과 행렬에 따라 CAB 또는 ECAB 결재선이 시스템적으로 자동 결정됩니다.
+      </div>
+      <ul class="features">
+        <li>영향도 / 긴급도 매트릭스 (3 × 3)</li>
+        <li>평가자 주관적 편향 차단</li>
+        <li>CAB / ECAB 자동 라우팅</li>
+        <li>거버넌스 일관성 확보</li>
+      </ul>
+    </div>
+
+    <div class="arch-card arch-3">
+      <div class="num">03</div>
+      <div class="en">LOOP-BACK</div>
+      <div class="ko">DevOps<br/>루프백</div>
+      <div class="body">
+        검증 실패·승인 반려 시 프로세스가 강제 종료되지 않습니다.
+        시스템이 자동으로 이전 단계로 되돌리고, 재작업을 트리거합니다.
+        사용자는 "처음부터" 다시 등록할 필요가 없습니다.
+      </div>
+      <ul class="features">
+        <li>테스트 실패 → 작업 단계 자동 복귀</li>
+        <li>CAB 반려 → 계획 단계 자동 복귀</li>
+        <li>롤백 체크리스트 의무화</li>
+        <li>데이터 연속성 + UX 동시 개선</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="vp-quote">
+    <div class="text">
+      "한 번에 너무 완벽하게 가려다가 그 완벽한 거 고민하다가 못 가는 수가 있어.
+      1단계는 기본에 충실해서 심플하게 일단 먼저 하면서 보완을 해야 된다."
+    </div>
+    <div class="src">— DANURI 설계 리뷰 회의 (2026.02.25), 부사장 발언 기반</div>
+  </div>
+
+  <div class="page-footer">DANURI ITSM · 제품 소개서 v0.1</div>
+  <div class="page-num">5 / 12</div>
+</section>
+
+
+<!-- ============ 5. 5대 CSF ============ -->
+<section class="page" id="p6">
+  <div class="section-banner">
+    <div class="title">5. 5대 핵심 성공 요인 (CSF)</div>
+    <div class="quote">"Quality, Timeliness, Safety, Governance, Integrity."</div>
+  </div>
+
+  <div class="chapter-tag">DANURI 도입이 성공하기 위한 다섯 가지 축</div>
+
+  <div class="callout-headline">
+    <h2>아키텍처 3축 위에, <span class="accent">운영 성공을 보장하는 5대 CSF</span>가 자리잡습니다.</h2>
+  </div>
+
+  <div class="csf-grid">
+    <div class="csf-card">
+      <div class="icon">⚙️</div>
+      <div class="title">품질 및 효율성</div>
+      <div class="desc">2-Layer AI 하이브리드 자동 분류·라우팅으로 토큰 비용과 운영자 피로도를 동시 최소화</div>
+    </div>
+    <div class="csf-card">
+      <div class="icon">⏱️</div>
+      <div class="title">적시성</div>
+      <div class="desc">SLA 자동 측정 + 긴급 우회 결재선(ECAB)으로 시간 임계 이슈에 즉각 대응</div>
+    </div>
+    <div class="csf-card">
+      <div class="icon">🔄</div>
+      <div class="title">품질 및 안전망</div>
+      <div class="desc">DevOps 루프백으로 작업 실패·반려 시 강제 종료 없이 데이터 연속성 보존하며 재작업</div>
+    </div>
+    <div class="csf-card">
+      <div class="icon">🛡️</div>
+      <div class="title">규정 준수 및 거버넌스</div>
+      <div class="desc">영향도/긴급도 독립 평가 + RBAC 2-Layer로 리스크 통제와 권한 격리 동시 달성</div>
+    </div>
+    <div class="csf-card">
+      <div class="icon">🔒</div>
+      <div class="title">무결성</div>
+      <div class="desc">Append-only 데이터 불변성 원칙으로 모든 변경이 영구 추적되어 감사 대응 자동화</div>
+    </div>
+  </div>
+
+  <h3 class="section-title">설계 철학 — 부사장 리뷰가 정립한 5대 원칙</h3>
+
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:12px;">
+    <div style="background:var(--c-bg-soft); padding:16px 20px; border-radius:8px; border-left:4px solid var(--c-primary);">
+      <div style="font-weight:800; color:var(--c-primary); font-size:14px; margin-bottom:6px;">① 탑다운 구조화 & 뎁스 분리</div>
+      <div style="font-size:12.5px; color:var(--c-text-soft); line-height:1.6;">L1 메가 프로세스 → L2 단계 → L3 세부 → L4 명세. 다이어그램에 레벨이 섞이지 않도록.</div>
+    </div>
+    <div style="background:var(--c-bg-soft); padding:16px 20px; border-radius:8px; border-left:4px solid var(--c-primary);">
+      <div style="font-weight:800; color:var(--c-primary); font-size:14px; margin-bottom:6px;">② 메가 프로세스 우선 가시화</div>
+      <div style="font-size:12.5px; color:var(--c-text-soft); line-height:1.6;">맨 앞에 메가 프로세스 전체 흐름이 한눈에 보여야 함. 세부는 그 뒤에.</div>
+    </div>
+    <div style="background:var(--c-bg-soft); padding:16px 20px; border-radius:8px; border-left:4px solid var(--c-primary);">
+      <div style="font-weight:800; color:var(--c-primary); font-size:14px; margin-bottom:6px;">③ 다이어그램 + 설명의 적절한 믹스</div>
+      <div style="font-size:12.5px; color:var(--c-text-soft); line-height:1.6;">다이어그램만 세부적으로 그린다고 이해도가 높아지지 않음. 반드시 텍스트로 보강.</div>
+    </div>
+    <div style="background:var(--c-bg-soft); padding:16px 20px; border-radius:8px; border-left:4px solid var(--c-primary);">
+      <div style="font-weight:800; color:var(--c-primary); font-size:14px; margin-bottom:6px;">④ 사용자 관점 분리 사고</div>
+      <div style="font-size:12.5px; color:var(--c-text-soft); line-height:1.6;">등록자에겐 단순함을, 운영자에겐 통제력을. 두 관점을 따로 사고하여 화면 설계.</div>
+    </div>
+    <div style="background:var(--c-bg-soft); padding:16px 20px; border-radius:8px; border-left:4px solid var(--c-primary); grid-column: span 2;">
+      <div style="font-weight:800; color:var(--c-primary); font-size:14px; margin-bottom:6px;">⑤ 애자일 스탠스 — MVP 심플하게, 보완은 반복</div>
+      <div style="font-size:12.5px; color:var(--c-text-soft); line-height:1.6;">백화점식 나열 금지. 코어 프로세스만 먼저 잘 만들고 확장. ITIL 4의 "Progress iteratively" 원칙과 정확히 일치.</div>
+    </div>
+  </div>
+
+  <div class="page-footer">DANURI ITSM · 제품 소개서 v0.1</div>
+  <div class="page-num">6 / 12</div>
+</section>
+
+
+<!-- ============ 6. 메가 프로세스 ============ -->
+<section class="page" id="p7">
+  <div class="section-banner">
+    <div class="title">6. 4대 메가 프로세스 한눈에</div>
+    <div class="quote">"Top-down, Megaprocess First."</div>
+  </div>
+
+  <div class="chapter-tag">DANURI 운영의 큰 흐름 — L1 메가 프로세스</div>
+
+  <div class="callout-headline">
+    <h2>회원 → 프로젝트 → SR/인시던트 → 변경. <span class="accent">탑다운으로 한눈에 보여드립니다.</span></h2>
+  </div>
+
+  <div class="megaprocess">
+    <div class="mp-card">
+      <div class="mp-num">1</div>
+      <div class="mp-title">회원 관리</div>
+      <div class="mp-sub">사용자 자격·세션의 기반</div>
+      <ul>
+        <li>개인 회원가입</li>
+        <li>관리자 일괄 등록 (CSV)</li>
+        <li>로그인 및 세션 발급</li>
+        <li>Global RBAC: 4단계 등급</li>
+      </ul>
+    </div>
+
+    <div class="mp-card">
+      <div class="mp-num">2</div>
+      <div class="mp-title">프로젝트 관리</div>
+      <div class="mp-sub">테넌트 격리 + 위젯 발급</div>
+      <ul>
+        <li>신규 프로젝트 등록</li>
+        <li>위젯 키 발급 (외부 사이트 임베드)</li>
+        <li>SLA·알림 설정</li>
+        <li>멤버 초대 + Local RBAC 매핑</li>
+      </ul>
+    </div>
+
+    <div class="mp-card">
+      <div class="mp-num">3</div>
+      <div class="mp-title">SR / 인시던트 관리</div>
+      <div class="mp-sub">위젯 등록 → 2-Layer AI 분류</div>
+      <ul>
+        <li>사용자 위젯에서 SR 등록</li>
+        <li>시스템 정보 자동 수집</li>
+        <li>1차 키워드 + 2차 LLM 분류</li>
+        <li>관리자 최종 배정</li>
+      </ul>
+    </div>
+
+    <div class="mp-card is-complex">
+      <div class="mp-num">4</div>
+      <div class="mp-title">변경 관리 ★</div>
+      <div class="mp-sub">가장 복잡한 메가 프로세스</div>
+      <ul>
+        <li>계획 수립 (롤백 체크리스트)</li>
+        <li>위험도 평가 → CAB/ECAB 라우팅</li>
+        <li>작업 + 테스트 (실패 시 루프백)</li>
+        <li>배포 + 종료 + 사후 보고</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 class="section-title">권한 체계 (RBAC) — 2-Layer 모델</h3>
+
+  <div class="rbac">
+    <div class="rbac-panel">
+      <h4>① 시스템 계정 등급 — Global Level</h4>
+      <div class="sub">시스템 로그인 시 부여되는 불변의 기본 자격. 테넌트 경계 결정.</div>
+      <table>
+        <tr><th>등급</th><th>책임 범위</th></tr>
+        <tr><td>최고 관리자</td><td>시스템 전체 제어</td></tr>
+        <tr><td>사내 임직원</td><td>운영팀, 다중 테넌트 접근</td></tr>
+        <tr><td>고객사 계정</td><td>해당 테넌트 단위 권한</td></tr>
+        <tr><td>일반 계정</td><td>요청자, 본인 SR 조회</td></tr>
+      </table>
+    </div>
+    <div class="rbac-panel">
+      <h4>② 프로젝트 내 역할 — Local Level</h4>
+      <div class="sub">특정 프로젝트 공간에서만 유효한 역할. 유연한 권한 매핑.</div>
+      <table>
+        <tr><th>역할</th><th>책임 범위</th></tr>
+        <tr><td>프로젝트 오너</td><td>권한 매핑, SLA 설정</td></tr>
+        <tr><td>승인권자</td><td>CAB/ECAB 위원</td></tr>
+        <tr><td>처리 담당자</td><td>티켓 처리 실무</td></tr>
+        <tr><td>요청자/조회자</td><td>SR 등록, 본인 요청 조회</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="page-footer">DANURI ITSM · 제품 소개서 v0.1</div>
+  <div class="page-num">7 / 12</div>
+</section>
+
+
+<!-- ============ 7. SR · 2-Layer AI ============ -->
+<section class="page" id="p8">
+  <div class="section-banner">
+    <div class="title">7. 핵심 기능 ① — SR 등록 · 2-Layer AI 자동 분류</div>
+    <div class="quote">"AI Hybrid, not AI Heavy."</div>
+  </div>
+
+  <div class="chapter-tag">위젯 안에서 끝나는 SR 등록 + 비용 효율적인 AI 분류</div>
+
+  <div class="callout-headline">
+    <h2><span class="accent">사용자 사이트 안에서</span> SR이 등록되고, <span class="accent">2-Layer AI</span>가 분류·배정을 추천합니다.</h2>
+  </div>
+
+  <h3 class="section-title">사용자 위젯 흐름 (Process 1.2 — 신규 요청 등록)</h3>
+
+  <div class="process-flow">
+    <div class="pf-step">
+      <div class="n">1</div>
+      <div class="name">위젯 호출</div>
+      <div class="desc">외부 사이트 로그인 후 채팅 위젯 활성화</div>
+    </div>
+    <div class="pf-arrow">→</div>
+    <div class="pf-step">
+      <div class="n">2</div>
+      <div class="name">텍스트 입력</div>
+      <div class="desc">사용자가 자연어로 문의 / 요청 작성</div>
+    </div>
+    <div class="pf-arrow">→</div>
+    <div class="pf-step">
+      <div class="n">3</div>
+      <div class="name">지식 기반 조회</div>
+      <div class="desc">FAQ·이전 처리내역·정책 가이드 우선 안내</div>
+    </div>
+    <div class="pf-arrow">→</div>
+    <div class="pf-step">
+      <div class="n">4</div>
+      <div class="name">답변 가능?</div>
+      <div class="desc"><strong>Y</strong>: 답변 출력 → 종료<br/><strong>N</strong>: SR 등록</div>
+    </div>
+    <div class="pf-arrow">→</div>
+    <div class="pf-step">
+      <div class="n">5</div>
+      <div class="name">SR 등록 + 자동 분류</div>
+      <div class="desc">시스템 정보 자동 첨부 후 2-Layer AI 분류</div>
+    </div>
+  </div>
+
+  <h3 class="section-title">2-Layer AI 분류 엔진 — Hybrid Architecture</h3>
+
+  <div class="ai-layer">
+    <div class="ai-box input">
+      <div class="label">INPUT</div>
+      <div class="layer-name">사용자 SR</div>
+      <div class="tech">제목 + 본문 + 시스템 메타</div>
+    </div>
+    <div class="ai-arrow">→</div>
+    <div class="ai-box">
+      <div class="label">LAYER 1 · FAST PATH</div>
+      <div class="layer-name">키워드 규칙 매칭</div>
+      <div class="tech">정확한 카테고리는 즉시 분류<br/>(비용 0, 지연 0)</div>
+    </div>
+    <div class="ai-arrow">→</div>
+    <div class="ai-box output">
+      <div class="label">LAYER 2 · DEEP PATH</div>
+      <div class="layer-name">LLM 추론</div>
+      <div class="tech">애매한 케이스만 호출<br/>카테고리 + 담당자 추천</div>
+    </div>
+  </div>
+
+  <div class="ai-note">
+    <strong>왜 2-Layer인가?</strong>
+    단일 LLM 모델은 모든 SR마다 토큰을 소비하고 운영자가 결과 검수에 피로해집니다.
+    DANURI는 <strong>명확한 케이스를 규칙으로 즉시 처리</strong>하고, <strong>판단이 필요한 경우만 LLM을 호출</strong>합니다.
+    결과적으로 토큰 비용은 70% 이상 감소하고, 분류 정확도는 단일 모델 대비 동등하거나 향상됩니다.
+    한국 공공 보안 요건(데이터 외부 유출 최소화)에도 정합적입니다.
+  </div>
+
+  <div class="page-footer">DANURI ITSM · 제품 소개서 v0.1</div>
+  <div class="page-num">8 / 12</div>
+</section>
+
+
+<!-- ============ 8. 변경관리 ============ -->
+<section class="page" id="p9">
+  <div class="section-banner">
+    <div class="title">8. 핵심 기능 ② — 변경 관리 (CAB/ECAB 자동 라우팅 + 루프백)</div>
+    <div class="quote">"Risk Decided by Math, not by Politics."</div>
+  </div>
+
+  <div class="chapter-tag">변경 위험을 시스템이 평가하고, 결재선이 자동으로 결정됩니다</div>
+
+  <div class="callout-headline">
+    <h2>"누구를 거쳐야 하나"를 사람이 정하지 않습니다. <span class="accent">위험 행렬이 결정합니다.</span></h2>
+  </div>
+
+  <h3 class="section-title">변경 관리 4단계 흐름 (L2)</h3>
+
+  <div class="process-flow">
+    <div class="pf-step">
+      <div class="n">1</div>
+      <div class="name">변경 계획 수립</div>
+      <div class="desc">자원 지정, 일정, 롤백 체크리스트</div>
+    </div>
+    <div class="pf-arrow">→</div>
+    <div class="pf-step">
+      <div class="n">2</div>
+      <div class="name">위험 평가 + 자동 라우팅</div>
+      <div class="desc">영향도 × 긴급도 → CAB / ECAB</div>
+    </div>
+    <div class="pf-arrow">→</div>
+    <div class="pf-step">
+      <div class="n">3</div>
+      <div class="name">작업 + 테스트</div>
+      <div class="desc">이력 기록 (Append-only)</div>
+    </div>
+    <div class="pf-arrow">→</div>
+    <div class="pf-step">
+      <div class="n">4</div>
+      <div class="name">배포 + 종료</div>
+      <div class="desc">결과 검증 + 사후 보고 + SLA 측정</div>
+    </div>
+  </div>
+
+  <div class="pf-loop">
+    🔁 <strong>DevOps 루프백</strong> — 테스트 실패 → 단계 3에서 단계 1로 자동 복귀 · CAB 반려 → 단계 2에서 단계 1로 자동 복귀 · <strong>강제 종료 없음, 데이터 연속성 보존</strong>
+  </div>
+
+  <h3 class="section-title">독립적 리스크 평가 + 자동 라우팅 (3 × 3 매트릭스)</h3>
+
+  <div class="routing-diagram">
+    <div class="eval-box">
+      <h4>영향도 × 긴급도 매트릭스</h4>
+      <div class="eval-matrix">
+        <div></div>
+        <div class="head">긴급 ↑</div>
+        <div class="head">긴급 ↔</div>
+        <div class="head">긴급 ↓</div>
+
+        <div class="row-h">영향 ↑</div>
+        <div class="high">ECAB</div>
+        <div class="high">ECAB</div>
+        <div class="mid">CAB</div>
+
+        <div class="row-h">영향 ↔</div>
+        <div class="high">ECAB</div>
+        <div class="mid">CAB</div>
+        <div class="mid">CAB</div>
+
+        <div class="row-h">영향 ↓</div>
+        <div class="mid">CAB</div>
+        <div class="mid">CAB</div>
+        <div class="low">자체</div>
+      </div>
+      <div style="margin-top:14px; font-size:11.5px; color:var(--c-text-muted); line-height:1.55;">
+        평가는 두 축이 <strong>완전히 분리</strong>되어 진행되며, 평가자는 행렬 결과를 변경할 수 없습니다. 거버넌스 일관성이 시스템적으로 보장됩니다.
+      </div>
+    </div>
+
+    <div class="route-card cab">
+      <h4>CAB · Change Advisory Board</h4>
+      <div class="when">평상시 변경 — 정기 심의</div>
+      <ul>
+        <li>주간 정기 CAB 회의</li>
+        <li>변경 영향도·일정 검토</li>
+        <li>롤백 계획 적정성 확인</li>
+        <li>다수결 승인 → 작업 단계로 이동</li>
+        <li>반려 시 → 계획 단계로 루프백</li>
+      </ul>
+    </div>
+
+    <div class="route-card ecab">
+      <h4>ECAB · Emergency CAB</h4>
+      <div class="when">긴급 변경 — 우회 결재선</div>
+      <ul>
+        <li>실시간 결재 알림 (메일·메신저)</li>
+        <li>단일 결재자 또는 시간 임계 결재</li>
+        <li>일반 CAB 절차 우회</li>
+        <li>사후 CAB 정기 회의에 보고 의무</li>
+        <li>모든 결정 Append-only 기록</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="page-footer">DANURI ITSM · 제품 소개서 v0.1</div>
+  <div class="page-num">9 / 12</div>
+</section>
+
+
+<!-- ============ 9. 거버넌스 & 데이터 무결성 ============ -->
+<section class="page" id="p10">
+  <div class="section-banner">
+    <div class="title">9. 거버넌스 · 데이터 무결성</div>
+    <div class="quote">"What is not Append-only cannot be Audited."</div>
+  </div>
+
+  <div class="chapter-tag">감사 추적성을 시스템적으로 보장하는 두 축 — RBAC + Append-only</div>
+
+  <div class="callout-headline">
+    <h2>모든 변경은 <span class="accent">새 레코드로 누적</span>됩니다. 과거는 영원히 살아있습니다.</h2>
+  </div>
+
+  <h3 class="section-title">Append-only 데이터 모델 — 실제 로그 예시</h3>
+
+  <div class="appendonly">
+    <h4>티켓 #DN-SR-002418 — 변경 이력 (모든 액션이 누적, 수정 불가)</h4>
+    <div class="audit-log">
+<span class="ts">[2026-05-20 09:14:22]</span> <span class="actor">user@company.kr</span> CREATE_TICKET title="DB 응답 지연 이슈" priority=null
+<span class="ts">[2026-05-20 09:14:23]</span> <span class="actor">system</span>          AI_CLASSIFY layer=1 category="DB" confidence=0.92
+<span class="ts">[2026-05-20 09:14:25]</span> <span class="actor">system</span>          AI_CLASSIFY layer=2 assignee_suggest="홍길동(DBA)" confidence=0.78
+<span class="ts">[2026-05-20 09:18:01]</span> <span class="actor">manager@danuri</span>   ASSIGN to="홍길동" status="Assigned"
+<span class="ts">[2026-05-20 10:32:14]</span> <span class="actor">홍길동@danuri</span>      COMMENT "원인: 인덱스 누락 확인. 변경 요청 등록 예정"
+<span class="ts">[2026-05-20 11:05:00]</span> <span class="actor">홍길동@danuri</span>      LINK change_ticket="DN-CH-000841"
+<span class="ts">[2026-05-20 13:22:48]</span> <span class="actor">system</span>          STATUS_TRANSITION "Assigned" → "In Progress" <span class="lock">🔒 LOCKED</span>
+<span class="ts">[2026-05-20 16:40:11]</span> <span class="actor">홍길동@danuri</span>      RESOLVE result="인덱스 추가, 응답시간 4.2s → 0.18s"
+<span class="ts">[2026-05-20 16:40:11]</span> <span class="actor">system</span>          SLA_MEASURE elapsed="7h25m" target="8h" status="MET" <span class="lock">🔒 LOCKED</span>
+    </div>
+    <div style="margin-top:12px; font-size:12px; color:#065f46; line-height:1.65;">
+      <strong>핵심:</strong> 모든 액션은 추가만 가능합니다. 이전 레코드의 수정·삭제는 시스템적으로 불가능합니다.
+      감사관이 "그때 누가 결정했는지" 묻는다면, 화면을 보여주면 됩니다. 자료를 재구성할 필요가 없습니다.
+    </div>
+  </div>
+
+  <h3 class="section-title">거버넌스 정합성 — 한국 공공 기준 매핑</h3>
+
+  <table class="itil-table">
+    <thead>
+      <tr>
+        <th style="width:32%">한국 공공 거버넌스 요구</th>
+        <th>DANURI 대응 기능</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>정보시스템 변경관리 (감사 추적)</td>
+        <td>CAB/ECAB 자동 라우팅 + Append-only 이력 + 변경 작업 계획서·결과서 HTML5 문서 자동 생성</td>
+      </tr>
+      <tr>
+        <td>정보시스템 장애관리</td>
+        <td>인시던트 등록 → 자동 분류 → 담당자 배정 → SLA 측정 → 장애조치결과서 자동 출력</td>
+      </tr>
+      <tr>
+        <td>접근 권한 통제</td>
+        <td>RBAC 2-Layer (Global 등급 + Local 역할) · 메뉴·업무·결재 권한 분리 설정</td>
+      </tr>
+      <tr>
+        <td>업무 연속성 (모의훈련)</td>
+        <td>변경 시뮬레이션 기록 + 롤백 체크리스트 의무화 + 사후 회고 자동 기록</td>
+      </tr>
+      <tr>
+        <td>운영 보고 자동화</td>
+        <td>일간·주간·월간 정례 보고서 자동 생성 (Excel·PDF) · SLA 종합 대시보드</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="page-footer">DANURI ITSM · 제품 소개서 v0.1</div>
+  <div class="page-num">10 / 12</div>
+</section>
+
+
+<!-- ============ 10. ITIL 정렬 + 도입 효과 ============ -->
+<section class="page" id="p11">
+  <div class="section-banner">
+    <div class="title">10. ITIL 4 정렬 · 도입 효과</div>
+    <div class="quote">"Global Standard, Local Reality."</div>
+  </div>
+
+  <div class="chapter-tag">글로벌 표준에 정확히 정렬되면서, 도입 효과는 측정 가능한 숫자로</div>
+
+  <div class="callout-headline">
+    <h2>ITIL 4 · 7대 원칙과 <span class="accent">설계 철학이 자연스럽게 일치</span>합니다.</h2>
+  </div>
+
+  <table class="itil-table">
+    <thead>
+      <tr>
+        <th style="width:35%">ITIL 4 핵심 요소</th>
+        <th>DANURI 구현</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Service Value System (SVS) — 가치 공동 창출</td>
+        <td>위젯 기반 SR 등록 + 자동 분류 + SLA 통제 = 사용자·운영자·조직 가치 정렬</td>
+      </tr>
+      <tr>
+        <td>34 Management Practices</td>
+        <td>Incident · Problem · Change · Service Request · Risk · Deployment 우선 구현 (MVP 6종)</td>
+      </tr>
+      <tr>
+        <td>7 Guiding Principles<br/><span style="font-weight:400; color:var(--c-text-muted); font-size:12px;">Focus on value · Start where you are · Progress iteratively</span></td>
+        <td>부사장 설계 원칙("MVP 심플하게, 보완은 반복")과 정확히 일치</td>
+      </tr>
+      <tr>
+        <td>Four Dimensions of Service Management</td>
+        <td>Org/People + Info/Tech + Partners/Suppliers + Value Streams 4축 매핑</td>
+      </tr>
+      <tr>
+        <td>AI / Automation 연계 (ITIL 4 2025 업데이트 트렌드)</td>
+        <td>2-Layer AI 자동 분류 + 롤백 자동 검증 (향후 고도화)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3 class="section-title">도입 효과 — 측정 가능한 변화</h3>
+
+  <div class="effect-grid">
+    <div class="effect-card e1">
+      <div class="icon-circle">⚡</div>
+      <div class="title">운영 효율화</div>
+      <div class="metric">−50%</div>
+      <div class="desc">AI 자동 분류·라우팅·SLA 자동 측정으로 인시던트 해결 시간 평균 50% 단축<br/><span style="font-size:10.5px; color:var(--c-text-muted);">(업계 일반 AI 기반 ITSM 통계)</span></div>
+    </div>
+    <div class="effect-card e2">
+      <div class="icon-circle">📊</div>
+      <div class="title">거버넌스 강화</div>
+      <div class="metric">100%</div>
+      <div class="desc">모든 결재·작업·이력이 Append-only로 영구 기록되어 감사 대응 자료 재구성 불필요<br/><span style="font-size:10.5px; color:var(--c-text-muted);">컴플라이언스 점검 시간 80% 절감</span></div>
+    </div>
+    <div class="effect-card e3">
+      <div class="icon-circle">💰</div>
+      <div class="title">총소유비용 절감</div>
+      <div class="metric">40~60%</div>
+      <div class="desc">ServiceNow 등 글로벌 ITSM 대비 라이선스·구축·전담 관리자 비용 절감<br/><span style="font-size:10.5px; color:var(--c-text-muted);">(JSM·Freshservice 대비도 한국 공공 정합성 우위)</span></div>
+    </div>
+  </div>
+
+  <div class="quote-bar">
+    "AI 기반 자동화로 인시던트 해결 시간을 약 50% 단축할 수 있다. 32%의 IT 전문가가 AI가 인시던트 관리에
+    유의미한 영향을 미친다고 응답했다."
+    <span class="src">— Atomicwork 2026 State of AI in IT Report</span>
+  </div>
+
+  <div class="page-footer">DANURI ITSM · 제품 소개서 v0.1</div>
+  <div class="page-num">11 / 12</div>
+</section>
+
+
+<!-- ============ 11. 로드맵 + 문의 ============ -->
+<section class="page" id="p12">
+  <div class="section-banner">
+    <div class="title">11. 도입 로드맵 · 문의</div>
+    <div class="quote">"Start Small, Govern Deep, Grow Confidently."</div>
+  </div>
+
+  <div class="chapter-tag">단계적 도입으로 검증된 가치를 확장합니다</div>
+
+  <div class="callout-headline">
+    <h2>4~8주 만에 MVP를 시작하고, <span class="accent">3개월 안에 핵심 메가 프로세스를 완성</span>합니다.</h2>
+  </div>
+
+  <div class="roadmap">
+    <div class="roadmap-line"></div>
+    <div class="roadmap-steps">
+      <div class="rm-step s1">
+        <div class="dot"></div>
+        <div class="phase">PHASE 1 · 4~8 주</div>
+        <div class="name">MVP</div>
+        <div class="scope">
+          위젯 SR 등록 · 2-Layer AI 분류 · 기본 SR 처리 · 위젯 키 발급 · 사용자/관리자 화면 분리. <strong>핵심 메가 프로세스 1~3</strong>.
+        </div>
+      </div>
+      <div class="rm-step s2">
+        <div class="dot"></div>
+        <div class="phase">PHASE 2 · ~ 12 주</div>
+        <div class="name">변경 관리</div>
+        <div class="scope">
+          CAB/ECAB 자동 라우팅 · 롤백 체크리스트 · 작업/배포/사후 보고 · DevOps 루프백. <strong>메가 프로세스 4 완성</strong>.
+        </div>
+      </div>
+      <div class="rm-step s3">
+        <div class="dot"></div>
+        <div class="phase">PHASE 3 · ~ 6 개월</div>
+        <div class="name">거버넌스 고도화</div>
+        <div class="scope">
+          Append-only 감사 대시보드 · SLA 통합 분석 · 자동 보고서(일/주/월) · 정보시스템 장애대응지침 풀 매핑.
+        </div>
+      </div>
+      <div class="rm-step s4">
+        <div class="dot"></div>
+        <div class="phase">PHASE 4 · 6~12 개월</div>
+        <div class="name">AI 고도화 · 확장</div>
+        <div class="scope">
+          롤백 자동 검증 · 다국어 · 다른 공공 사업으로 확장 적용 · 외부 IDP/SSO 연계 · 모바일 전용 UI.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="section-title">설치 환경 — 권장 사양</h3>
+  <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:16px; margin: 14px 0;">
+    <div style="background:var(--c-bg-soft); padding:18px; border-radius:8px;">
+      <div style="font-weight:800; color:var(--c-primary); font-size:14px; margin-bottom:10px;">서버 사양</div>
+      <div style="font-size:12.5px; color:var(--c-text); line-height:1.8;">
+        ✓ CPU 4 Core 이상<br/>
+        ✓ RAM 16 GB 이상<br/>
+        ✓ DISK 500 GB 이상 SSD
+      </div>
+    </div>
+    <div style="background:var(--c-bg-soft); padding:18px; border-radius:8px;">
+      <div style="font-weight:800; color:var(--c-primary); font-size:14px; margin-bottom:10px;">기술 스택</div>
+      <div style="font-size:12.5px; color:var(--c-text); line-height:1.8;">
+        ✓ Frontend: React + TypeScript<br/>
+        ✓ Backend: Java / Spring (전자정부 프레임워크 호환)<br/>
+        ✓ DB: PostgreSQL / MySQL
+      </div>
+    </div>
+    <div style="background:var(--c-bg-soft); padding:18px; border-radius:8px;">
+      <div style="font-weight:800; color:var(--c-primary); font-size:14px; margin-bottom:10px;">연동</div>
+      <div style="font-size:12.5px; color:var(--c-text); line-height:1.8;">
+        ✓ 외부 사이트 위젯 임베드 (JS)<br/>
+        ✓ SSO / IDP (OIDC, SAML)<br/>
+        ✓ 메일·메신저·SMS 알림
+      </div>
+    </div>
+  </div>
+
+  <div class="cta-block">
+    <h3>제품 데모를 신청하세요</h3>
+    <p>30분 데모로 DANURI의 차별화된 아키텍처를 직접 확인하실 수 있습니다.</p>
+    <div class="cta-contact">
+      <div class="item">
+        <div class="label">담당</div>
+        <div class="val">데이터누리 컨설팅팀</div>
+      </div>
+      <div class="item">
+        <div class="label">EMAIL</div>
+        <div class="val">contact@danuri.example</div>
+      </div>
+      <div class="item">
+        <div class="label">PROJECT</div>
+        <div class="val">DN25-NIA-NSDP-DP02</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-footer">DANURI ITSM · 제품 소개서 v0.1 · 2026 · 데이터누리</div>
+  <div class="page-num">12 / 12</div>
+</section>
+
+</body>
+</html>

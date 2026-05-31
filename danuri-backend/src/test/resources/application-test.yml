@@ -1,0 +1,14 @@
+# 통합 테스트: Testcontainers PostgreSQL 사용 (datasource url/user/pass는 IntegrationTestSupport가 주입).
+# 실제 Flyway 마이그레이션(V1~V9)을 적용해 PG 전용 트리거·JSONB·INET를 검증한다.
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: none
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+jwt:
+  secret: test-secret-key-minimum-32-characters-long
+  access-expiry-ms: 900000
+  refresh-expiry-ms: 604800000

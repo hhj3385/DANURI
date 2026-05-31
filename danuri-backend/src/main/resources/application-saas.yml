@@ -1,0 +1,8 @@
+ai:
+  layer2:
+    provider: openai-compatible
+    base-url: ${AI_API_BASE_URL:}
+    api-key: ${AI_API_KEY:}
+    model: ${AI_MODEL_NAME:gpt-4o-mini}
+    timeout-ms: 15000
+    enabled: ${AI_ENABLED:false}

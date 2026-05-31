@@ -1,0 +1,38 @@
+# Node
+node_modules/
+dist/
+.vite/
+*.log
+
+# Maven / Java
+target/
+*.class
+*.jar
+*.war
+.mvn/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+.DS_Store
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+
+# OS
+Thumbs.db
+
+# Misc
+*.tmp
+*.bak
+
+# Large zips
+*.zip
+
+# Docker volumes (just in case)
+**/pg_data/
+**/minio_data/
+**/ollama_models/

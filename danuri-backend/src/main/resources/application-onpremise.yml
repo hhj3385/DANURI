@@ -1,0 +1,7 @@
+ai:
+  layer2:
+    provider: ollama
+    base-url: ${OLLAMA_URL:http://localhost:11434}
+    model: ${OLLAMA_MODEL:mistral:7b}
+    timeout-ms: 10000
+    enabled: ${AI_ENABLED:false}

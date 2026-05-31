@@ -1,0 +1,71 @@
+### 로그인
+POST http://localhost:8080/api/v1/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@danuri.local",
+  "password": "password"
+}
+
+> {% client.global.set("access_token", response.body.data.accessToken); %}
+
+### SR 생성
+POST http://localhost:8080/api/v1/sr
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "title": "테스트 서비스 요청",
+  "description": "SR 생성 테스트입니다.",
+  "category": "서비스 요청",
+  "subCategory": "접근 권한",
+  "projectId": "44444444-4444-4444-4444-444444444444"
+}
+
+> {% client.global.set("sr_id", response.body.data.id); %}
+
+### SR 목록 조회
+GET http://localhost:8080/api/v1/sr?page=0&size=10
+Authorization: Bearer {{access_token}}
+
+### SR 상세 조회
+GET http://localhost:8080/api/v1/sr/{{sr_id}}
+Authorization: Bearer {{access_token}}
+
+### SR 상태 전환 (new → assigned)
+PATCH http://localhost:8080/api/v1/sr/{{sr_id}}/status
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "toStatus": "assigned",
+  "reason": null
+}
+
+### SR 댓글 추가
+POST http://localhost:8080/api/v1/sr/{{sr_id}}/comments
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "content": "확인 후 처리 예정입니다."
+}
+
+### 위젯 SR 생성 (비인증)
+POST http://localhost:8080/api/v1/sr
+Content-Type: application/json
+
+{
+  "title": "위젯 테스트 요청",
+  "description": "위젯에서 등록한 SR입니다.",
+  "category": "문의",
+  "projectId": "44444444-4444-4444-4444-444444444444",
+  "widgetKey": "dev-widget-key-change-in-production",
+  "sourceType": "widget"
+}
+
+### Swagger UI
+GET http://localhost:8080/swagger-ui.html
+
+### Health Check
+GET http://localhost:8080/api/v1/portal/health
